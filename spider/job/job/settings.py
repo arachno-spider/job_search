@@ -115,13 +115,15 @@ SCHEDULER_QUEUE_CLASS = "scrapy_redis.queue.SpiderPriorityQueue"
 #SCHEDULER_QUEUE_CLASS = "scrapy_redis.queue.SpiderStack"
 
 # DB
-REDIS_HOST = "127.0.0.1"
+import os
+
+REDIS_HOST = os.environ.get("REDIS_HOST", "127.0.0.1")
 REDIS_PORT = 6379
 # REDIS_PARAMS = {'password':'密码'}
 MONGO_HOST = "127.0.0.1"
 MONGO_PORT = 27017
-MONGO_USER = 'admin'
-MONGO_PASSWORD = 'admin'
+MONGO_USER = os.environ.get('MONGO_USER', '')
+MONGO_PASSWORD = os.environ.get('MONGO_PASSWORD', '')
 
 # log
 #LOG_LEVEL = "INFO"

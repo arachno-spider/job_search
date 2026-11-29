@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 
+import os
+
 from scrapy import Selector, FormRequest
 from scrapy_redis.spiders import RedisSpider
 # from scrapy.spiders import CrawlSpider,Rule
@@ -26,10 +28,10 @@ class LagouSpider(RedisSpider):
         # hxs = Selector(response)
         yield FormRequest.from_response(login_url,
                                         meta=response.meta,
-                                        formda={'source': 'None',
+                                        formdata={'source': 'None',
                                                 'redir': response.url,
-                                                'form_email': 'sfenp_zero@163.com',
-                                                'form_password': '123456789',
+                                                'form_email': os.environ.get('LAGOU_EMAIL', ''),
+                                                'form_password': os.environ.get('LAGOU_PASSWORD', ''),
                                                 'remember': 'on',
                                                 'login': u'登录'},
                                         callback=self.parse)
