@@ -1,5 +1,9 @@
 # job_search
 
+> ⚠️ **已归档**：招聘采集部分已合并到 [arachno-spider/zhaopin](https://github.com/arachno-spider/zhaopin)
+> （拉勾 + 腾讯招聘，Scrapy 2.x 重写）。本仓库仅保留 2019 年的历史实现。
+
+
 垂直领域（就业）数据采集 demo —— 拉勾（`lagou`）与腾讯招聘（`tencent`）两个 Scrapy 爬虫，
 基于 scrapy-redis 分布式调度，数据写入 MongoDB。
 
